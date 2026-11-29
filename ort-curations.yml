@@ -138,3 +138,85 @@
   curations:
     comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
     concluded_license: "MIT"
+
+- id: "Maven:org.jacoco:org.jacoco.agent:0.8.11"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-sources.jar"
+      hash:
+        value: "4dabfa267a673553198dfc3f22d979fd03ea69a4"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.agent:0.8.14"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-sources.jar"
+      hash:
+        value: "0b5760b6e36fa32b2019e5464ae624ddd4a2cf5a"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.ant:0.8.11"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.ant/0.8.11/org.jacoco.ant-0.8.11-sources.jar"
+      hash:
+        value: "eaad862383731dd4a86f24ae0226c571ca5fa816"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.ant:0.8.14"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.ant/0.8.14/org.jacoco.ant-0.8.14-sources.jar"
+      hash:
+        value: "b4b4561ddd5a99969f67c144a788703b5ca3acda"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.core:0.8.11"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.core/0.8.11/org.jacoco.core-0.8.11-sources.jar"
+      hash:
+        value: "9a7169b79d4db013bca1446632326f9cc8528845"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.core:0.8.14"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14-sources.jar"
+      hash:
+        value: "26febc094fb1dde6861b91271385dd52c40b70e9"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.report:0.8.11"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.report/0.8.11/org.jacoco.report-0.8.11-sources.jar"
+      hash:
+        value: "9126da4e1bc03d8aeb28a77fe04b4ff6522bf188"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:org.jacoco:org.jacoco.report:0.8.14"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14-sources.jar"
+      hash:
+        value: "9ef9f303005e5c4d13f66686f18e8584d1ce8a8f"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
+- id: "Maven:jakarta.inject:jakarta.inject-api:2.0.1"
+  curations:
+    comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead (SHA-1 computed at curation time)."
+    source_artifact:
+      url: "https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1-sources.jar"
+      hash:
+        value: "569d6c5f18d6ff83c82152d1870cf0faf830c594"
+        algorithm: "SHA-1"
+    source_code_origins: [ARTIFACT]
