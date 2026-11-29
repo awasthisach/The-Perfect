@@ -132,6 +132,7 @@ jobs:
             else
               gradle_status=$?
             fi
+            grep -n -i "robolectric\|IOException\|https://" "$log_file" | tail -20 || true
 
             # Gradle's live log may only say "There were failing tests".
             # Inspect the generated JUnit XML and HTML reports as well; retry
@@ -170,6 +171,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Run Android lint
+        if: always()
         run: ./gradlew --no-daemon lintDebug --stacktrace
       - name: Assemble debug APK
         run: ./gradlew --no-daemon assembleDebug --stacktrace
