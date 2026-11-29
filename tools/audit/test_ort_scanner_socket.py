@@ -25,7 +25,7 @@ def scanner_script():
 
 class OrtScannerSocketTest(unittest.TestCase):
     def docker_arguments(self, spaced_socket=False):
-        with tempfile.TemporaryDirectory(prefix="ort-scanner-test-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="ort-scanner-test-", dir=str(Path.home())) as tmp:
             root = Path(tmp)
             home = root / "home"
             home.mkdir()
@@ -45,8 +45,8 @@ class OrtScannerSocketTest(unittest.TestCase):
                 "with open(os.environ['DOCKER_CAPTURE_FILE'],'w') as f: json.dump(sys.argv[1:],f)\n"
             )
             docker.chmod(0o755)
-            env = {
-                "PATH": str(binary) + os.pathsep + os.defpath,
+            env = {**os.environ,
+                "PATH": str(binary) + os.pathsep + os.environ.get("PATH", os.defpath),
                 "HOME": str(home), "USER": "runner", "DOCKER_CAPTURE_FILE": str(capture),
                 "ORT_HOME_PATH": ".ort", "ORT_DOCKER_IMAGE": "example.invalid/ort:test",
                 "ORT_LOG_LEVEL": "warn", "ORT_JDK_JAVA_OPTIONS": "",
