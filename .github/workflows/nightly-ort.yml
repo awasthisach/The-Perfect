@@ -95,7 +95,7 @@ jobs:
           # run expensive source scans on dependencies that are not shipped.
           ort-cli-args: -P ort.scanner.skipExcluded=true
           ort-cli-evaluate-args: >-
-            --package-curations-file /home/ort/work/The-Perfect/The-Perfect/ort-curations.yml
+            --package-curations-file /home/ort/work/The-Perfect/The-Perfect/ort-curations.yml --rules-file /home/ort/work/The-Perfect/The-Perfect/ort-evaluator.rules.kts
           run: >-
             cache-dependencies,
             cache-scan-results,

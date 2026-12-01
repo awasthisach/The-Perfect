@@ -94,52 +94,6 @@
         algorithm: "SHA-1"
     source_code_origins: [ARTIFACT]
 
-- id: "GitHubAction:actions:attest:508db95dd578ae2727ebd6217d5ba78e4fbda05d"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:cache:55cc8345863c7cc4c66a329aec7e433d2d1c52a9"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:checkout:1af3b93b6815bc44a9784bd300feb67ff0d1eeb3"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:checkout:d23441a48e516b6c34aea4fa41551a30e30af803"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:setup-java:b6effb05e454b25005698d916606bdc6ffcbf961"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:setup-node:949feb2413d6458794dcd2491c4babbbce0c15c1"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:upload-artifact:b7c566a772e6b6bfb58ed0dc250532a479d7789f"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:actions:upload-artifact:cf430e030ddbb5b0abf93d22962f4752f3646cd9"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:anchore:sbom-action:v0"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "Apache-2.0"
-- id: "GitHubAction:android-actions:setup-android:40fd30fb8d7440372e1316f5d1809ec01dcd3699"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-- id: "GitHubAction:android-actions:setup-android:be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd"
-  curations:
-    comment: "License verified from the upstream LICENSE file at this revision; scanner findings from bundled files are not the action license."
-    concluded_license: "MIT"
-
-
 - id: "Maven:org.jacoco:org.jacoco.agent:0.8.11"
   curations:
     comment: "Published POM VCS metadata is unusable; scan the pinned Maven Central source artifact instead. source_artifact_url=https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-sources.jar source_artifact_sha1=4dabfa267a673553198dfc3f22d979fd03ea69a4"
