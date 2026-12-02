@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-SCAN_RESULT_NAME = "scan-results.yml"
+SCAN_RESULT_NAME = "scan-results.yml.xz"
 SCAN_RESULT_STORAGE_ROOTS = {"artifact", "repository"}
 
 

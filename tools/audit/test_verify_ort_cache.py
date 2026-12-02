@@ -33,7 +33,7 @@ class VerifyOrtCacheTests(unittest.TestCase):
     def test_nonempty_artifact_scan_result_is_counted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.write(root, "results/artifact/source/scan-results.yml")
+            self.write(root, "results/artifact/source/scan-results.yml.xz")
             manifest = MODULE.build_manifest(root, "success")
             self.assertEqual("PASS", manifest["status"])
             self.assertEqual(1, manifest["cache_scan_result_file_count"])
@@ -41,7 +41,7 @@ class VerifyOrtCacheTests(unittest.TestCase):
     def test_nonempty_repository_scan_result_is_counted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.write(root, "results/repository/Git/source/revision/scan-results.yml")
+            self.write(root, "results/repository/Git/source/revision/scan-results.yml.xz")
             manifest = MODULE.build_manifest(root, "success")
             self.assertEqual("PASS", manifest["status"])
             self.assertEqual(1, manifest["cache_scan_result_file_count"])
@@ -49,7 +49,7 @@ class VerifyOrtCacheTests(unittest.TestCase):
     def test_empty_scan_result_file_is_not_counted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.write(root, "results/artifact/source/scan-results.yml", b"")
+            self.write(root, "results/artifact/source/scan-results.yml.xz", b"")
             manifest = MODULE.build_manifest(root, "success")
             self.assertEqual("BLOCKED", manifest["status"])
             self.assertEqual(0, manifest["cache_scan_result_file_count"])
@@ -57,7 +57,7 @@ class VerifyOrtCacheTests(unittest.TestCase):
     def test_wrong_storage_category_is_not_counted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.write(root, "results/package_provenance/source/scan-results.yml")
+            self.write(root, "results/package_provenance/source/scan-results.yml.xz")
             manifest = MODULE.build_manifest(root, "success")
             self.assertEqual("BLOCKED", manifest["status"])
             self.assertEqual(0, manifest["cache_scan_result_file_count"])
@@ -65,7 +65,7 @@ class VerifyOrtCacheTests(unittest.TestCase):
     def test_failed_cache_save_blocks_even_with_scan_results(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.write(root, "results/artifact/source/scan-results.yml")
+            self.write(root, "results/artifact/source/scan-results.yml.xz")
             manifest = MODULE.build_manifest(root, "failure")
             self.assertEqual("BLOCKED", manifest["status"])
             self.assertEqual(1, manifest["cache_scan_result_file_count"])

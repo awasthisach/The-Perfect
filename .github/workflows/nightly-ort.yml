@@ -109,7 +109,7 @@ jobs:
       - name: Diagnose ORT scanner cache
         if: ${{ always() }}
         run: |
-          echo "scan-results.yml files: $(find "$HOME/.ort/scanner" -name scan-results.yml 2>/dev/null | wc -l)"
+          echo "scan-results.yml files: $(find "$HOME/.ort/scanner" -name scan-results.yml.xz 2>/dev/null | wc -l)"
           find "$HOME/.ort/scanner" -type f 2>/dev/null | head -80 || true
           echo "files changed during the run:"
           git status --short --untracked-files=all 2>/dev/null | head -60 || true
