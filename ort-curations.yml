@@ -175,3 +175,167 @@
         value: "569d6c5f18d6ff83c82152d1870cf0faf830c594"
         algorithm: "SHA-1"
     source_code_origins: [ARTIFACT]
+- id: "Maven:com.google.android.datatransport:transport-api:2.2.1"
+  curations:
+    comment: "OSS Apache-2.0, binary-only: no source artifact published, so not scanned. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/2.2.1/transport-api-2.2.1.pom binary_only_pom_sha1=b8951898fd2f1feb2eea7c0d8f27f9f7b45f7a4f pom_license=The Apache Software License, Version 2.0"
+    concluded_license: "Apache-2.0"
+
+- id: "Maven:com.google.android.datatransport:transport-backend-cct:2.3.3"
+  curations:
+    comment: "OSS Apache-2.0, binary-only: no source artifact published, so not scanned. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/2.3.3/transport-backend-cct-2.3.3.pom binary_only_pom_sha1=49216d7116d050ba7871dc24a820f397723b775d pom_license=The Apache Software License, Version 2.0"
+    concluded_license: "Apache-2.0"
+
+- id: "Maven:com.google.android.datatransport:transport-runtime:2.2.6"
+  curations:
+    comment: "OSS Apache-2.0, binary-only: no source artifact published, so not scanned. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/2.2.6/transport-runtime-2.2.6.pom binary_only_pom_sha1=715a978a4f34420d154b7cf4d3633b2e6f16b3d4 pom_license=The Apache Software License, Version 2.0"
+    concluded_license: "Apache-2.0"
+
+- id: "Maven:com.google.android.gms:play-services-auth-api-phone:18.0.2"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-auth-api-phone/18.0.2/play-services-auth-api-phone-18.0.2.pom binary_only_pom_sha1=722e493bc46d182f05a240c370a783a176dbf006 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-auth-base:18.0.10"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-auth-base/18.0.10/play-services-auth-base-18.0.10.pom binary_only_pom_sha1=5956997efffb28851f0735c425e91e4bb0beccdd pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-auth-blockstore:16.4.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-auth-blockstore/16.4.0/play-services-auth-blockstore-16.4.0.pom binary_only_pom_sha1=a04102fc882ea2e2b2b14a4130ce833e429c0c41 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-auth:21.6.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-auth/21.6.0/play-services-auth-21.6.0.pom binary_only_pom_sha1=3ba499a0a3cce870e82bc7fcb7e7bdaa763cdd69 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-base:18.5.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-base/18.5.0/play-services-base-18.5.0.pom binary_only_pom_sha1=bea849333b5255e10aba738e7ba15f40b70fbf51 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-base:18.9.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-base/18.9.0/play-services-base-18.9.0.pom binary_only_pom_sha1=1e075abe8bdded7b943d76fc49acbc40a7d00ecb pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-basement:18.9.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.9.0/play-services-basement-18.9.0.pom binary_only_pom_sha1=3183cb9b40e2dc559f13e58ee42f695e3a0fc789 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-fido:20.0.1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-fido/20.0.1/play-services-fido-20.0.1.pom binary_only_pom_sha1=1e7769755638ac07a5455c1bc10befea32c3d8cc pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-fido:21.0.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-fido/21.0.0/play-services-fido-21.0.0.pom binary_only_pom_sha1=c9806db2a5b861b8137ab51956fcf782e27e9924 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-identity-credentials:16.0.0-alpha02"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-identity-credentials/16.0.0-alpha02/play-services-identity-credentials-16.0.0-alpha02.pom binary_only_pom_sha1=34445096527832ed0f676ee277887402bb9b9e31 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-mlkit-text-recognition-common/19.1.1/play-services-mlkit-text-recognition-common-19.1.1.pom binary_only_pom_sha1=657594f9f552aaea7899776ab67ba6ab8d8cc7a2 pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-mlkit-text-recognition-devanagari/16.0.1/play-services-mlkit-text-recognition-devanagari-16.0.1.pom binary_only_pom_sha1=ec07aa5553ae1f651c23a26022926e895ee38c29 pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.android.gms:play-services-mlkit-text-recognition:19.0.2"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-mlkit-text-recognition/19.0.2/play-services-mlkit-text-recognition-19.0.2.pom binary_only_pom_sha1=143dc9954f1df68b3c7e979d531de8e6f07d1fdb pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.android.gms:play-services-recaptchabase:16.1.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-recaptchabase/16.1.0/play-services-recaptchabase-16.1.0.pom binary_only_pom_sha1=cfa3b71ce71608444d0311273e8ef3fb40c54450 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-tasks:18.2.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-tasks/18.2.0/play-services-tasks-18.2.0.pom binary_only_pom_sha1=3e21a0ece933e1b3415a7a9cd90397852bed2735 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.gms:play-services-tasks:18.4.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-tasks/18.4.0/play-services-tasks-18.4.0.pom binary_only_pom_sha1=2c33f6a27743882db7ed6dacb37649cb6755ae2c pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.libraries.identity.googleid:googleid:1.1.1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/libraries/identity/googleid/googleid/1.1.1/googleid-1.1.1.pom binary_only_pom_sha1=e7af6a0452e5217c7ecb3449e9e1127f3e0cd5b0 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.odml:image:1.0.0-beta1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/odml/image/1.0.0-beta1/image-1.0.0-beta1.pom binary_only_pom_sha1=277909caf35f348d4080c5a93b19e55096ce08d7 pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.android.play:core-common:2.0.4"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/play/core-common/2.0.4/core-common-2.0.4.pom binary_only_pom_sha1=0f726263f39dbffcced3d7400a252d593d17e886 pom_license=Play Core Software Development Kit Terms of Service"
+    concluded_license: "LicenseRef-Play-Core-SDK-Terms-of-Service"
+
+- id: "Maven:com.google.android.play:integrity:1.4.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/play/integrity/1.4.0/integrity-1.4.0.pom binary_only_pom_sha1=ed8c2259af4da0db209c8388484e46dee6c5a9cc pom_license=Play Integrity API Terms of Service"
+    concluded_license: "LicenseRef-Play-Integrity-API-Terms-of-Service"
+
+- id: "Maven:com.google.android.recaptcha:recaptcha:18.7.1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/android/recaptcha/recaptcha/18.7.1/recaptcha-18.7.1.pom binary_only_pom_sha1=7d84152e90334c6bedc006850de1d38aa1cc4bad pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.firebase:firebase-annotations:18.0.0"
+  curations:
+    comment: "OSS Apache-2.0, binary-only: no source artifact published, so not scanned. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-annotations/18.0.0/firebase-annotations-18.0.0.pom binary_only_pom_sha1=061db633b39dea8da1ec00ade1efddbb092cbb26 pom_license=The Apache Software License, Version 2.0"
+    concluded_license: "Apache-2.0"
+
+- id: "Maven:com.google.firebase:firebase-auth-interop:20.0.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-auth-interop/20.0.0/firebase-auth-interop-20.0.0.pom binary_only_pom_sha1=936004aea2831c5a9868c22773cba38836b2e80b pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.firebase:firebase-auth:25.0.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-auth/25.0.0/firebase-auth-25.0.0.pom binary_only_pom_sha1=e42078babf6ee54e8f5e1456c3e6e5463a1f270a pom_license=Android Software Development Kit License"
+    concluded_license: "LicenseRef-Android-SDK-License"
+
+- id: "Maven:com.google.firebase:firebase-encoders:18.0.0"
+  curations:
+    comment: "OSS Apache-2.0, binary-only: no source artifact published, so not scanned. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders/18.0.0/firebase-encoders-18.0.0.pom binary_only_pom_sha1=cc43cd9d66375b2a4f17b401c94e6f7ec44a8e2f pom_license=The Apache Software License, Version 2.0"
+    concluded_license: "Apache-2.0"
+
+- id: "Maven:com.google.mlkit:common:18.11.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/mlkit/common/18.11.0/common-18.11.0.pom binary_only_pom_sha1=d5e1911ae50ea1399c8581e40e5c9a760ff2421e pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.mlkit:text-recognition-bundled-common:17.0.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/mlkit/text-recognition-bundled-common/17.0.0/text-recognition-bundled-common-17.0.0.pom binary_only_pom_sha1=5f2f723de945e401774ad1c726d2111024415cb2 pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.mlkit:text-recognition-devanagari:16.0.1"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/mlkit/text-recognition-devanagari/16.0.1/text-recognition-devanagari-16.0.1.pom binary_only_pom_sha1=b80b5d38504a0f292db29e2eb5d9acf64f40f000 pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.mlkit:vision-common:17.3.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/mlkit/vision-common/17.3.0/vision-common-17.3.0.pom binary_only_pom_sha1=7f79a47b0adda1721aa3bf20daaec7485eb5f32f pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"
+
+- id: "Maven:com.google.mlkit:vision-interfaces:16.3.0"
+  curations:
+    comment: "Proprietary Google SDK terms, binary-only: no source artifact published; approval PENDING legal review. binary_only_pom_url=https://dl.google.com/dl/android/maven2/com/google/mlkit/vision-interfaces/16.3.0/vision-interfaces-16.3.0.pom binary_only_pom_sha1=033059646797089151abc4880ce2c170e14e88a7 pom_license=ML Kit Terms of Service"
+    concluded_license: "LicenseRef-ML-Kit-Terms-of-Service"

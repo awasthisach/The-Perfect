@@ -84,6 +84,45 @@ fun PackageRule.isCiOnlyGitHubAction() =
         override fun matches() = pkg.metadata.id.type == "GitHubAction"
     }
 
+// Binary-only proprietary Google SDKs with no published source. Approval: PENDING legal review.
+val binaryOnlyAllowlist = mapOf(
+    "com.google.android.gms:play-services-auth-api-phone:18.0.2" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-auth-base:18.0.10" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-auth-blockstore:16.4.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-auth:21.6.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-base:18.5.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-base:18.9.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-basement:18.9.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-fido:20.0.1" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-fido:21.0.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-identity-credentials:16.0.0-alpha02" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.1" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.android.gms:play-services-mlkit-text-recognition:19.0.2" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.android.gms:play-services-recaptchabase:16.1.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-tasks:18.2.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.gms:play-services-tasks:18.4.0" to "LicenseRef-Android-SDK-License",
+    "com.google.android.libraries.identity.googleid:googleid:1.1.1" to "LicenseRef-Android-SDK-License",
+    "com.google.android.odml:image:1.0.0-beta1" to "LicenseRef-Android-SDK-License",
+    "com.google.android.play:core-common:2.0.4" to "LicenseRef-Play-Core-SDK-Terms-of-Service",
+    "com.google.android.play:integrity:1.4.0" to "LicenseRef-Play-Integrity-API-Terms-of-Service",
+    "com.google.android.recaptcha:recaptcha:18.7.1" to "LicenseRef-Android-SDK-License",
+    "com.google.firebase:firebase-auth-interop:20.0.0" to "LicenseRef-Android-SDK-License",
+    "com.google.firebase:firebase-auth:25.0.0" to "LicenseRef-Android-SDK-License",
+    "com.google.mlkit:common:18.11.0" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.mlkit:text-recognition-bundled-common:17.0.0" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.mlkit:text-recognition-devanagari:16.0.1" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.mlkit:vision-common:17.3.0" to "LicenseRef-ML-Kit-Terms-of-Service",
+    "com.google.mlkit:vision-interfaces:16.3.0" to "LicenseRef-ML-Kit-Terms-of-Service",
+)
+
+fun PackageRule.LicenseRule.isApprovedBinaryOnly() =
+    object : RuleMatcher {
+        override val description = "isApprovedBinaryOnly($license)"
+
+        override fun matches() = binaryOnlyAllowlist[pkg.metadata.id.toCoordinates()] == license.toString()
+    }
+
 fun RuleSet.unhandledLicenseRule() = packageRule("UNHANDLED_LICENSE") {
     require {
         -isExcluded()
@@ -94,6 +133,7 @@ fun RuleSet.unhandledLicenseRule() = packageRule("UNHANDLED_LICENSE") {
             -isExcluded()
             -isCiOnlyGitHubAction()
             -isHandled()
+            -isApprovedBinaryOnly()
         }
 
         error(

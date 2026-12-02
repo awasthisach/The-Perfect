@@ -93,6 +93,12 @@ def _license_coverage(items: list[object], license_fields: tuple[str, ...]) -> t
 
 
 
+BINARY_ONLY_PIN_RE = re.compile(
+    r"binary_only_pom_url=(?P<url>https://\S+)\s+"
+    r"binary_only_pom_sha1=(?P<sha1>[0-9a-fA-F]{40})"
+)
+
+
 def validate_source_artifact_pins(
     analyzer_data: dict, curations_file: Path
 ) -> list[str]:
@@ -120,6 +126,11 @@ def validate_source_artifact_pins(
         comment_match = re.search(r'(?m)^\s+comment:\s*"([^"]*)"\s*$', body)
         if not comment_match:
             problems.append(f"{package_id}: curation comment is missing")
+            continue
+        binary_match = BINARY_ONLY_PIN_RE.search(comment_match.group(1))
+        if binary_match:
+            if re.search(r"(?m)^\s+source_artifact:", body):
+                problems.append(f"{package_id}: binary-only curation must not declare source_artifact")
             continue
         pin_match = SOURCE_PIN_RE.search(comment_match.group(1))
         if not pin_match:
