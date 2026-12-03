@@ -27,3 +27,28 @@ tasks.register<Exec>("cpasVerify") {
   commandLine("python3", file("tools/audit/cpas_verify.py").absolutePath, "--root", rootDir.absolutePath)
 }
 
+
+// Test-classpath only: pin vulnerable transitive deps (OSV: GHSA-574f-3g2m-x479, GHSA-9pwp-9qqc-pr26, GHSA-c4c3-7fpv-j4q5)
+subprojects {
+    configurations.matching { it.name.contains("UnitTest") }.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "io.netty" && requested.name.startsWith("netty-")) {
+                useVersion("4.1.137.Final")
+            }
+            if (requested.group == "org.bouncycastle" && requested.name.startsWith("bc")) {
+                useVersion("1.85")
+            }
+        }
+    }
+}
+
+// Test-classpath only: guava advisories GHSA-5mg8-w23w-74h3, GHSA-7g45-4rm6-3mm3, GHSA-xxph-c9ww-hj94 (fixed in 33.7.2-android)
+subprojects {
+    configurations.matching { it.name.contains("UnitTest") }.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "com.google.guava" && requested.name == "guava") {
+                useVersion("33.7.2-android")
+            }
+        }
+    }
+}
