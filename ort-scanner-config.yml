@@ -10,5 +10,5 @@ ort:
             compression: false
       clearlyDefined:
         serverUrl: https://api.clearlydefined.io
-    storageReaders: [local, clearlyDefined]
+    storageReaders: [local]
     storageWriters: [local]

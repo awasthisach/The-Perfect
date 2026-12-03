@@ -116,10 +116,15 @@ jobs:
       - name: Diagnose ORT scanner cache
         if: ${{ always() }}
         run: |
-          echo "scan-results.yml files: $(find "$HOME/.ort/scanner" -name scan-results.yml.xz 2>/dev/null | wc -l)"
-          echo "all .xz under ~/.ort: $(find "$HOME/.ort" -name '*.xz' 2>/dev/null | wc -l)"; find "$HOME/.ort" -maxdepth 4 -type d 2>/dev/null | head -60 || true
-          echo "files changed during the run:"
-          git status --short --untracked-files=all 2>/dev/null | head -60 || true
+          echo "scan-results files under ~/.ort: $(find "$HOME/.ort" -name 'scan-results.yml*' 2>/dev/null | wc -l)"
+          echo "all .xz under ~/.ort: $(find "$HOME/.ort" -name '*.xz' 2>/dev/null | wc -l)"
+          echo "--- ~/.ort top levels:"
+          ls -la "$HOME/.ort" "$HOME/.ort/scanner" 2>/dev/null || true
+          echo "--- host files newer than runner temp that look like scan results:"
+          find /home /tmp /root /var/tmp -newer "$RUNNER_TEMP" \( -name 'scan-results*' -o -name '*.xz' -o -path '*/scanner/results/*' \) 2>/dev/null | head -80 || true
+          echo "--- ORT config files:"
+          ls -la "$HOME/.ort/config" 2>/dev/null | head -20 || true
+
       - name: Save ORT scan-result cache (including partial scan results)
         id: save_ort_cache
         if: ${{ always() && steps.verify_checkout.outcome == 'success' }}
