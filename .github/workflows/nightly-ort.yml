@@ -78,6 +78,13 @@ jobs:
           # invalidate the reusable scan-result cache.
           install -m 0644 ort-scanner-config.yml "$config_dir/config.yml"
 
+      - name: Compute ORT scan-result cache key once
+        id: ort_cache_key
+        shell: bash
+        env:
+          ORT_KEY: ${{ runner.os }}-ort-scan-results-99.1.0-${{ hashFiles('**/*.gradle', '**/*.gradle.kts', '**/gradle.lockfile', 'gradle/libs.versions.toml', '.ort.yml', 'ort-curations.yml', 'ort-scanner-config.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: echo "key=$ORT_KEY" >> "$GITHUB_OUTPUT"
+
       - name: Run ORT compliance pipeline
         id: ort
         uses: ./.github/actions/ort
@@ -119,7 +126,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.ort/scanner/
-          key: ${{ runner.os }}-ort-scan-results-99.1.0-${{ hashFiles('**/*.gradle', '**/*.gradle.kts', '**/gradle.lockfile', 'gradle/libs.versions.toml', '.ort.yml', 'ort-curations.yml', 'ort-scanner-config.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.ort_cache_key.outputs.key }}
 
       - name: Verify persisted ORT scan-result cache and record manifest
         id: verify_ort_cache
