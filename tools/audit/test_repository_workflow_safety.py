@@ -76,12 +76,13 @@ class RepositoryWorkflowSafetyTest(unittest.TestCase):
         self.assertIn("timeout-minutes: 360", workflow)
         self.assertIn("ref: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
         self.assertIn("sw-version: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
-        self.assertIn("ghcr.io/oss-review-toolkit/ort:99.1.0", workflow)
+        self.assertIn("ghcr.io/oss-review-toolkit/ort@sha256:1fd785222781bec4ad52889cadb11bf5ee3718d69373de4c2eafba595ee0afec", workflow)
         self.assertIn("log-level: info", workflow)
 
     def test_ort_cache_key_is_stable_for_workflow_only_edits(self):
         workflow = (ROOT / ".github/workflows/nightly-ort.yml").read_text(encoding="utf-8")
-        key_lines = [line for line in workflow.splitlines() if "key: ${{ runner.os }}-ort-scan-results-" in line]
+        key_lines = [line for line in workflow.splitlines() if "ORT_KEY: ${{ runner.os }}-ort-scan-results-" in line]
+        self.assertIn("key: ${{ steps.ort_cache_key.outputs.key }}", workflow)
         self.assertEqual(1, len(key_lines))
         self.assertIn("ort-scan-results-99.1.0-", key_lines[0])
         self.assertIn("ort-scanner-config.yml", key_lines[0])

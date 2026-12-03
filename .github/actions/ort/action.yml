@@ -108,7 +108,7 @@ inputs:
       API token for HTTP file server used for caching scan-results and storing file archives.
     required: false
   image:
-    default: 'ghcr.io/oss-review-toolkit/ort:latest'
+    default: 'ghcr.io/oss-review-toolkit/ort@sha256:1fd785222781bec4ad52889cadb11bf5ee3718d69373de4c2eafba595ee0afec'
     description: |
       URL for ORT Docker image to use.
     required: false
