@@ -94,7 +94,7 @@ jobs:
           # Fixed reviewed release instead of the floating :latest image.
           image: ghcr.io/oss-review-toolkit/ort@sha256:1fd785222781bec4ad52889cadb11bf5ee3718d69373de4c2eafba595ee0afec
           # Info logging exposes package/scanner progress if a scan stalls.
-          log-level: info
+          log-level: debug
           fail-on: "issues,violations"
           # Explicit provider selection: an empty OSV finding set is not a skipped Advisor stage.
           advisors: OSV
