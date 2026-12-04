@@ -48,7 +48,14 @@ jobs:
           set -euo pipefail
           sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
           echo "sdk.dir=${ANDROID_HOME}" > local.properties
-          ./gradlew help --no-daemon --refresh-dependencies --info --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle-help.log"
+          for attempt in 1 2 3; do
+            if ./gradlew help --no-daemon --refresh-dependencies --info --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle-help.log"; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "Gradle prewarm attempt $attempt failed; retrying after backoff"
+            sleep $((attempt * 60))
+          done
 
       - name: Verify checked-out candidate SHA
         id: verify_checkout
