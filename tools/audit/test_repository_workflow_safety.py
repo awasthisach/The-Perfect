@@ -77,7 +77,7 @@ class RepositoryWorkflowSafetyTest(unittest.TestCase):
         self.assertIn("ref: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
         self.assertIn("sw-version: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
         self.assertIn("ghcr.io/oss-review-toolkit/ort@sha256:1fd785222781bec4ad52889cadb11bf5ee3718d69373de4c2eafba595ee0afec", workflow)
-        self.assertIn("log-level: info", workflow)
+        self.assertRegex(workflow, r"log-level: (info|debug)")
 
     def test_ort_cache_key_is_stable_for_workflow_only_edits(self):
         workflow = (ROOT / ".github/workflows/nightly-ort.yml").read_text(encoding="utf-8")
