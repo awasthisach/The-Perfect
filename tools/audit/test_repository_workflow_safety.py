@@ -211,6 +211,21 @@ class RepositoryWorkflowSafetyTest(unittest.TestCase):
         self.assertIn("anchore/sbom-action@2ed2d2006fea5d582c257dbad4532b1e4cbc8b83", workflow)
         self.assertNotIn("anchore/sbom-action@v0", workflow)
 
+    def test_nightly_ort_checkout_sha_verification_precedes_gradle_prewarm(self):
+        workflow = (ROOT / ".github/workflows/nightly-ort.yml").read_text(encoding="utf-8")
+        checkout = workflow.index("- name: Checkout exact candidate SHA")
+        verify = workflow.index("- name: Verify checked-out candidate SHA")
+        prewarm = workflow.index("- name: Prewarm Gradle plugin and Android project model cache")
+        self.assertLess(checkout, verify)
+        self.assertLess(verify, prewarm)
+
+        report_step = workflow.split(
+            "- name: Verify required ORT reports and SBOMs", 1
+        )[1].split("\n      - name:", 1)[0]
+        self.assertIn('if [ -z "$CHECKOUT_SHA" ]; then', report_step)
+        self.assertIn("Checkout SHA verification did not complete", report_step)
+        self.assertIn('if [ "$CHECKOUT_SHA" != "$ORT_SCAN_SHA" ]; then', report_step)
+
 
 if __name__ == "__main__":
     unittest.main()

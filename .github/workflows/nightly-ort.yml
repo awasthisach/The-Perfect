@@ -30,6 +30,19 @@ jobs:
           repository: ${{ github.repository }}
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
+      - name: Verify checked-out candidate SHA
+        id: verify_checkout
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          if [ "$actual_sha" != "$EXPECTED_SHA" ]; then
+            echo "::error::Checked-out SHA $actual_sha does not match selected workflow ref SHA $EXPECTED_SHA"
+            exit 1
+          fi
+          echo "checkout_sha=$actual_sha" >> "$GITHUB_OUTPUT"
+
       - name: Set up JDK 17 and restore the shared Gradle dependency cache
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
@@ -56,19 +69,6 @@ jobs:
             echo "Gradle prewarm attempt $attempt failed; retrying after backoff"
             sleep $((attempt * 60))
           done
-
-      - name: Verify checked-out candidate SHA
-        id: verify_checkout
-        env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          set -euo pipefail
-          actual_sha="$(git rev-parse HEAD)"
-          if [ "$actual_sha" != "$EXPECTED_SHA" ]; then
-            echo "::error::Checked-out SHA $actual_sha does not match selected workflow ref SHA $EXPECTED_SHA"
-            exit 1
-          fi
-          echo "checkout_sha=$actual_sha" >> "$GITHUB_OUTPUT"
 
       - name: Prepare pinned ORT config with project package curations
         run: |
@@ -157,6 +157,10 @@ jobs:
           CHECKOUT_SHA: ${{ steps.verify_checkout.outputs.checkout_sha }}
         run: |
           set -euo pipefail
+          if [ -z "$CHECKOUT_SHA" ]; then
+            echo "::error::Checkout SHA verification did not complete; see the earlier checkout verification step"
+            exit 1
+          fi
           if [ "$CHECKOUT_SHA" != "$ORT_SCAN_SHA" ]; then
             echo "::error::ORT checkout SHA does not match requested scan SHA"
             exit 1
