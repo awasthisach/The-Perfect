@@ -6,7 +6,7 @@ ort:
       local:
         backend:
           localFileStorage:
-            directory: ~/.ort/scanner/results
+            directory: /home/ort/.ort/scanner/results
             compression: false
       clearlyDefined:
         serverUrl: https://api.clearlydefined.io
