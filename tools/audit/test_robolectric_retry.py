@@ -15,28 +15,26 @@ HTTP_429 = (
 
 
 class RobolectricRetryClassifierTest(unittest.TestCase):
-    def test_detects_429_in_junit_xml_when_gradle_log_only_says_tests_failed(self):
+    def test_does_not_retry_429_in_junit_xml_when_gradle_log_only_says_tests_failed(self):
         xml = f"""<testsuite><testcase><failure>{ROBOLECTRIC_FAILURE}
 Caused by: {HTTP_429}</failure></testcase></testsuite>"""
         matched, source = is_transient_robolectric_fetch(
             "There were failing tests. See the report.", [("JUnit XML", xml)]
         )
-        self.assertTrue(matched)
-        self.assertEqual("JUnit XML", source)
+        self.assertFalse(matched)
 
-    def test_detects_429_in_html_test_report(self):
+    def test_does_not_retry_429_in_html_test_report(self):
         html = f"<pre>{ROBOLECTRIC_FAILURE}<br/>Caused by: {HTTP_429}</pre>"
         matched, source = is_transient_robolectric_fetch(
             "There were failing tests.", [("JUnit HTML", html)]
         )
-        self.assertTrue(matched)
-        self.assertEqual("JUnit HTML", source)
+        self.assertFalse(matched)
 
-    def test_detects_transient_failure_in_live_log(self):
+    def test_does_not_retry_429_in_live_log(self):
         log = f"{ROBOLECTRIC_FAILURE}\n{HTTP_429}"
-        self.assertTrue(is_transient_robolectric_fetch(log, [])[0])
+        self.assertFalse(is_transient_robolectric_fetch(log, [])[0])
 
-    def test_detects_actual_maven_central_429_log_shape(self):
+    def test_does_not_retry_actual_maven_central_429_log_shape(self):
         log = (
             "Could not GET "
             "'https://repo.maven.apache.org/maven2/org/robolectric/"
@@ -44,8 +42,7 @@ Caused by: {HTTP_429}</failure></testcase></testsuite>"""
             "Received status code: 429 from server: Too Many Requests"
         )
         matched, source = is_transient_robolectric_fetch(log, [])
-        self.assertTrue(matched)
-        self.assertEqual("Gradle log", source)
+        self.assertFalse(matched)
 
     def test_detects_robolectric_maven_503_log_shape(self):
         log = (
@@ -83,6 +80,14 @@ Caused by: {HTTP_429}</failure></testcase></testsuite>"""
                 "", [("JUnit XML", "java.net.SocketTimeoutException: Read timed out")]
             )[0]
         )
+
+    def test_rate_limit_takes_precedence_over_transient_failure_in_other_source(self):
+        rate_limited = f"{ROBOLECTRIC_FAILURE}\n{HTTP_429}"
+        transient = f"{ROBOLECTRIC_FAILURE}\nReceived status code: 503"
+        matched, _ = is_transient_robolectric_fetch(
+            rate_limited, [("JUnit XML", transient)]
+        )
+        self.assertFalse(matched)
 
     def test_ci_workflow_clears_stale_reports_and_uses_classifier(self):
         root = Path(__file__).resolve().parents[2]

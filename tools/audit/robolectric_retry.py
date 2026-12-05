@@ -16,9 +16,15 @@ ROBOLECTRIC_FETCH = re.compile(
     r"""|Could not (?:GET|HEAD) ['"]?https?://[^\s'"]+/org/robolectric/)""",
     re.IGNORECASE,
 )
+RATE_LIMIT_FAILURE = re.compile(
+    r"""(?:HTTP response code:\s*429"""
+    r"""|Received status code:\s*429"""
+    r"""|\b429\s+Too Many Requests\b)""",
+    re.IGNORECASE,
+)
 TRANSIENT_FAILURE = re.compile(
-    r"""(?:HTTP response code:\s*(?:429|5\d\d)"""
-    r"""|Received status code:\s*(?:429|5\d\d)"""
+    r"""(?:HTTP response code:\s*5\d\d"""
+    r"""|Received status code:\s*5\d\d"""
     r"""|\b(?:SocketTimeoutException|ConnectException|UnknownHostException)\b"""
     r"""|\bConnection reset\b"""
     r"""|\b(?:Read|Connect) timed out\b"""
@@ -45,6 +51,11 @@ def report_files(root: Path):
 def is_transient_robolectric_fetch(log_text: str, reports: list[tuple[str, str]]) -> tuple[bool, str]:
     """Return true only when one source contains both the Robolectric and transient signatures."""
     sources = [("Gradle log", log_text), *reports]
+    # A rate-limit response is terminal for this attempt. Retrying it immediately
+    # adds traffic to the service enforcing the limit.
+    for name, text in sources:
+        if ROBOLECTRIC_FETCH.search(text) and RATE_LIMIT_FAILURE.search(text):
+            return False, name
     for name, text in sources:
         if ROBOLECTRIC_FETCH.search(text) and TRANSIENT_FAILURE.search(text):
             return True, name
